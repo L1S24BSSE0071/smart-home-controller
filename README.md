@@ -1,61 +1,74 @@
-# Smart Home Controller System 🏠
+# Smart Home Controller
 
-A Java-based console application that simulates a Smart Home environment. This system allows users to manage and control various smart devices using Object-Oriented Programming (OOP) principles. It features data persistence, allowing the state of devices to be saved and loaded from a file.
+[![CI](https://github.com/L1S24BSSE0071/smart-home-controller/actions/workflows/ci.yml/badge.svg)](https://github.com/L1S24BSSE0071/smart-home-controller/actions/workflows/ci.yml)
+![Java 8+](https://img.shields.io/badge/java-8%2B-orange)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+A Java console application that simulates a smart home environment. Users manage and control various smart devices using object-oriented programming (OOP) principles, with data persistence so the state of devices can be saved to a file and reloaded later.
 
+## Features
 
-## 🚀 Features
+- **Device management** — add or remove multiple types of smart devices dynamically.
+- **Device control** — individual control logic for each device type (e.g. dimming lights, setting thermostat temperature).
+- **Polymorphism** — different devices are treated uniformly while executing their specific behaviours.
+- **Data persistence** — Java serialization (`Serializable`) saves the state of all devices to `devices.txt` and reloads them later.
+- **Interactive menu** — a user-friendly command-line interface.
 
-* **Device Management:** Add or remove multiple types of smart devices dynamically.
-* **Device Control:** Individual control logic for each device type (e.g., dimming lights, setting thermostat temperature).
-* **Polymorphism:** Treats different devices uniformly while executing specific behaviors.
-* **Data Persistence:** Uses Java Serialization (`Serializable`) to save the state of all devices to a file (`devices.txt`) and reload them later.
-* **Interactive Menu:** User-friendly command-line interface.
+## Supported devices
 
-## 📱 Supported Devices
+All device types inherit from the abstract `Device` class:
 
-The system currently supports the following device types, all inheriting from the abstract `Device` class:
+| Device | Controls |
+| --- | --- |
+| `SmartLight` | Toggle power, adjust brightness (0–100%) |
+| `SmartFan` | Toggle power, adjust speed (0–3) |
+| `SmartThermostat` | Toggle power, set temperature (°C) |
+| `SmartDoorLock` | Lock/unlock and power control |
 
-1.  **SmartLight:** Toggle power and adjust brightness (0-100%).
-2.  **SmartFan:** Toggle power and adjust speed (0-3).
-3.  **SmartThermostat:** Toggle power and set specific temperature (°C).
-4.  **SmartDoorLock:** Lock/Unlock mechanisms and power control.
+## OOP concepts demonstrated
 
-## 🛠️ Technical Implementation
+- **Abstraction** — the `Device` class defines the blueprint (`turnOn`, `turnOff`, `controlDevice`) without implementing specific details.
+- **Inheritance** — specific devices extend `Device` to inherit common properties (`name`, `isOn`).
+- **Polymorphism** — an `ArrayList<Device>` holds different device types, and the correct `controlDevice()` method is called at runtime.
+- **Encapsulation** — device properties (like `brightness` or `temperature`) are private and accessed via methods.
+- **File I/O** — `ObjectOutputStream` and `ObjectInputStream` handle saving and loading state.
 
-This project demonstrates core Java and OOP concepts:
+## Project structure
 
--   **Abstraction:** The `Device` class defines the blueprint (`turnOn`, `turnOff`, `controlDevice`) without implementing specific details.
--   **Inheritance:** Specific devices extend the base `Device` class to inherit common properties (`name`, `isOn`).
--   **Polymorphism:** The `ArrayList<Device>` collection holds different device types, and the correct `controlDevice()` method is called at runtime.
--   **Encapsulation:** Device properties (like `brightness` or `temperature`) are private and accessed via methods.
--   **File I/O:** Uses `ObjectOutputStream` and `ObjectInputStream` for saving state.
+The whole program lives in a single source file:
 
-## 📂 Project Structure
-
-```text
+```
 src/
-├── SmartHomeController.java    # Main class containing the entry point (main method)
-├── Device.java                 # Abstract base class (Serializable)
-├── SmartLight.java             # Concrete implementation for Lights
-├── SmartFan.java               # Concrete implementation for Fans
-├── SmartThermostat.java        # Concrete implementation for Thermostats
-├── SmartDoorLock.java          # Concrete implementation for Door Locks
-└── DeviceFileManager.java      # Handles saving and loading logic
+└── Project.java
+    ├── Device              # Abstract base class (Serializable)
+    ├── SmartLight          # Light implementation
+    ├── SmartFan            # Fan implementation
+    ├── SmartThermostat     # Thermostat implementation
+    ├── SmartDoorLock       # Door lock implementation
+    ├── DeviceFileManager   # Saving/loading logic
+    └── SmartHomeController # Main class: menu and entry point
 ```
 
-## 💻 How to Run
+## How to run
 
-1.  **Prerequisites:** Ensure you have Java Development Kit (JDK) installed.
+### Prerequisites
 
-2.  **Compilation:** Open your terminal or command prompt and navigate to the folder containing the file.
+- Java Development Kit (JDK) 8 or higher.
+
+### Compile and run
 
 ```bash
-javac project.java
+git clone https://github.com/L1S24BSSE0071/smart-home-controller.git
+cd smart-home-controller
+javac -d out src/*.java
+java -cp out SmartHomeController
 ```
-## 🎮 Usage Guide
 
-Upon running the application, you will see the main menu:
+On Windows, the same commands work in PowerShell or Command Prompt.
+
+## Usage
+
+On startup the app attempts to load previously saved devices, then shows the main menu:
 
 ```
 *===* SMART HOME CONTROLLER *===*
@@ -67,7 +80,12 @@ Upon running the application, you will see the main menu:
 6. Load Devices
 7. Exit
 ```
-1.  Select Option 1 to add a new device (e.g., a "Living Room Light").
-2.  Select Option 3 to control it. You will be prompted with specific options based on the device type (e.g., "Set Brightness").
-3.  Select Option 5 before exiting to save your configuration to `devices.txt`.
-4.  Next time you run the app, the system will automatically attempt to load your saved devices.
+
+1. Select **Add Device** to add a new device (e.g. a "Living Room Light").
+2. Select **Control Device** to control it — prompts depend on the device type (e.g. "Set Brightness").
+3. Select **Save Devices** before exiting to save your configuration to `devices.txt`.
+4. Next run, the system automatically attempts to load your saved devices.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
